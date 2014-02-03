@@ -123,7 +123,7 @@
 
 Name:           pidgin
 Version:        2.10.7
-Release:        4%{?dist}
+Release:        22%{?dist}
 License:        GPLv2+ and GPLv2 and MIT
 # GPLv2+ - libpurple, gnt, finch, pidgin, most prpls
 # GPLv2 - silc & novell prpls
@@ -163,6 +163,46 @@ Patch1:         pidgin-2.10.7-drop-gadu-gadu.patch
 ## Patches 100+: To be Included in Future Upstream
 Patch100:       pidgin-2.10.1-fix-msn-ft-crashes.patch
 Patch101:       pidgin-2.10.7-link-libirc-to-libsasl2.patch
+
+# CVE-2012-6152
+Patch102: pidgin-2.10.7-CVE-2012-6152.patch
+
+# CVE-2013-6477
+Patch103: pidgin-2.10.7-CVE-2013-6477.patch
+
+# CVE-2013-6478
+Patch104: pidgin-2.10.7-CVE-2013-6478.patch
+
+# CVE-2013-6479
+Patch105: pidgin-2.10.7-CVE-2013-6479.patch
+
+# CVE-2013-6481
+Patch106: pidgin-2.10.7-CVE-2013-6481.patch
+
+# CVE-2013-6482
+Patch107: pidgin-2.10.7-CVE-2013-6482.patch
+
+# CVE-2013-6483
+Patch108: pidgin-2.10.7-CVE-2013-6483.patch
+Patch109: pidgin-2.10.7-CVE-2013-6483-regression.patch
+
+# CVE-2013-6484
+Patch110: pidgin-2.10.7-CVE-2013-6484.patch
+
+# CVE-2013-6485
+Patch111: pidgin-2.10.7-CVE-2013-6485.patch
+
+# CVE-2013-6487
+Patch112: pidgin-2.10.7-CVE-2013-6487.patch
+
+# CVE-2013-6489
+Patch113: pidgin-2.10.7-CVE-2013-6489.patch
+
+# CVE-2013-6490
+Patch114: pidgin-2.10.7-CVE-2013-6490.patch
+
+# CVE-2014-0020
+Patch115: pidgin-2.10.7-CVE-2014-0020.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-root
 Summary:        A Gtk+ based multiprotocol instant messaging client
@@ -464,6 +504,21 @@ echo "FEDORA=%{fedora} RHEL=%{rhel}"
 # https://developer.pidgin.im/ticket/15517
 %patch101 -p1 -b .irc-sasl
 
+%patch102 -p1 -b .CVE-2012-6152
+%patch103 -p1 -b .CVE-2013-6477
+%patch104 -p1 -b .CVE-2013-6478
+%patch105 -p1 -b .CVE-2013-6479
+%patch106 -p1 -b .CVE-2013-6481
+%patch107 -p1 -b .CVE-2013-6482
+%patch108 -p1 -b .CVE-2013-6483
+%patch109 -p1 -b .CVE-2013-6483-regression
+%patch110 -p1 -b .CVE-2013-6484
+%patch111 -p1 -b .CVE-2013-6485
+%patch112 -p1 -b .CVE-2013-6487
+%patch113 -p1 -b .CVE-2013-6489
+%patch114 -p1 -b .CVE-2013-6490
+%patch115 -p1 -b .CVE-2014-0020
+
 # Our preferences
 cp %{SOURCE1} prefs.xml
 
@@ -523,7 +578,8 @@ SWITCHES="--with-extraversion=%{release}"
 %endif
 
 # FC5+ automatic -fstack-protector-all switch
-export RPM_OPT_FLAGS=${RPM_OPT_FLAGS//-fstack-protector/-fstack-protector-all}
+# RHEL7+ uses -fstack-protector-strong
+export RPM_OPT_FLAGS=${RPM_OPT_FLAGS//-fstack-protector /-fstack-protector-all }
 export CFLAGS="$RPM_OPT_FLAGS"
 
 # remove after irc-sasl patch has been merged upstream
@@ -751,6 +807,61 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Mon Feb 03 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-22.el7
+- Fix regression in CVE-2013-6483.
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-21.el7
+- Add patch for CVE-2014-0020 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-20.el7
+- Add patch for CVE-2013-6490 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-19.el7
+- Add patch for CVE-2013-6489 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-18.el7
+- Add patch for CVE-2013-6487 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-17.el7
+- Add patch for CVE-2013-6477 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-16.el7
+- Add patch for CVE-2013-6485 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-15.el7
+- Add patch for CVE-2013-6484 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-14.el7
+- Add patch for CVE-2013-6483 (RH bug #1058243).
+
+* Wed Jan 29 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-13.el7
+- Add patch for CVE-2013-6482 (RH bug #1058243).
+
+* Tue Jan 28 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-12.el7
+- Add patch for CVE-2013-6481 (RH bug #1058243).
+
+* Tue Jan 28 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-11.el7
+- Add patch for CVE-2013-6479 (RH bug #1058243).
+
+* Tue Jan 28 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-10.el7
+- Turns out the previous patch is actually for CVE-2013-6478.
+
+* Mon Jan 27 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-9.el7
+- Add patch for CVE-2013-6477 (RH bug #1058243).
+
+* Mon Jan 27 2014 Matthew Barnes <mbarnes@redhat.com> - 2.10.7-8.el7
+- Add patch for CVE-2012-6152 (RH bug #1058243).
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.10.7-7.el7
+- Mass rebuild 2014-01-24
+
+* Mon Jan 13 2014 Debarshi Ray <rishi@fedoraproject.org> - 2.10.7-6
+- Fix setting -fstack-protector on RHEL7+, use -fstack-protector-strong there
+- Resolves: #1048893
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.10.7-5.el7
+- Mass rebuild 2013-12-27
+
 * Thu Nov 07 2013 Debarshi Ray <rishi@fedoraproject.org> - 2.10.7-4
 - Drop Gadu-Gadu support in RHEL (Red Hat #1026505)
 

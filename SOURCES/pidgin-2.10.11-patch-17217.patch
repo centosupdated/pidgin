@@ -1,0 +1,14 @@
+--- a/libpurple/plugins/ssl/ssl-nss.c	2017-03-09 04:28:15.000000000 +0000
++++ b/libpurple/plugins/ssl/ssl-nss.c	2017-06-14 11:31:25.507502302 +0000
+@@ -140,6 +140,11 @@
+ }
+ 
+ static const PRUint16 default_ciphers[] = {
++#if NSS_VMAJOR > 3 || ( NSS_VMAJOR == 3 && NSS_VMINOR > 28 ) 
++	TLS_AES_128_GCM_SHA256,
++	TLS_AES_256_GCM_SHA384,
++	TLS_CHACHA20_POLY1305_SHA256,
++#endif
+ #if NSS_VMAJOR > 3 || ( NSS_VMAJOR == 3 && NSS_VMINOR > 15 ) \
+ 		|| ( NSS_VMAJOR == 3 && NSS_VMINOR == 15 && NSS_VPATCH >= 1 )
+ 	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,

@@ -110,7 +110,7 @@
 
 Name:           pidgin
 Version:        2.10.11
-Release:        8%{?dist}
+Release:        8%{?dist}.0.1
 License:        GPLv2+ and GPLv2 and MIT
 # GPLv2+ - libpurple, gnt, finch, pidgin, most prpls
 # GPLv2 - novell prpls
@@ -174,6 +174,8 @@ Patch104:       pidgin-2.10.11-IRC-Skip-EXTERNAL-SASL-auth-mechanism.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1433761
 Patch105:       pidgin-2.10.11-Rework-tray-icon-blinking.patch
+
+Patch9999: pidgin-2.10.11-patch-17217.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-root
 Summary:        A Gtk+ based multiprotocol instant messaging client
@@ -477,6 +479,8 @@ echo "FEDORA=%{fedora} RHEL=%{rhel}"
 %patch104 -p1 -b .IRC-skip-EXTERNAL
 %patch105 -p1 -b .rework-tray-icon-blinking
 
+%patch9999 -p1
+
 # Our preferences
 cp %{SOURCE1} prefs.xml
 
@@ -771,6 +775,9 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue Sep 17 2019 Pablo Greco <pgreco@centosproject.org> - 2.10.11-8.0.1
+- Fix ssl problems after nss rebase
+
 * Tue Oct 09 2018 Debarshi Ray <rishi@fedoraproject.org> - 2.10.11-8
 - Rework tray icon blinking
 - Unbreak connections to Freenode

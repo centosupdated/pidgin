@@ -124,8 +124,8 @@
 
 Name:           pidgin
 Version:        2.13.0
-Release:        4%{?dist}
-License:        GPLv2+ and GPLv2 and MIT
+Release:        5%{?dist}
+License:        BSD and GPLv2+ and GPLv2 and LGPLv2+ and MIT
 # GPLv2+ - libpurple, gnt, finch, pidgin, most prpls
 # GPLv2 - novell prpls
 # MIT - Zephyr prpl
@@ -161,7 +161,7 @@ Source1:        purple-fedora-prefs.xml
 Patch0:         pidgin-NOT-UPSTREAM-2.5.2-rhel4-sound-migration.patch
 Patch1:         pidgin-2.10.9-valgrind.patch
 Patch2:         pidgin-2.10.11-purple-remote-python3.patch
-Patch3:         pidgin-2.13.0-drop-aim-gadu-gadu.patch
+Patch3:         pidgin-2.13.0-drop-protocols-use-ghmac.patch
 
 ## Patches 100+: To be Included in Future Upstream
 Patch100:       pidgin-2.10.1-fix-msn-ft-crashes.patch
@@ -776,6 +776,11 @@ touch --no-create %{_datadir}/icons/hicolor || :
 %endif
 
 %changelog
+* Fri Jun 07 2019 Debarshi Ray <rishi@fedoraproject.org> - 2.13.0-5
+- Drop ICQ support in RHEL and port Jabber to GHmac
+- Update License
+Resolves: #1637801
+
 * Tue Oct 09 2018 Debarshi Ray <rishi@fedoraproject.org> - 2.13.0-4
 - Drop AIM support in RHEL
 Resolves: #1579978

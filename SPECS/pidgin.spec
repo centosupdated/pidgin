@@ -110,7 +110,7 @@
 
 Name:           pidgin
 Version:        2.10.11
-Release:        8%{?dist}
+Release:        9%{?dist}
 License:        GPLv2+ and GPLv2 and MIT
 # GPLv2+ - libpurple, gnt, finch, pidgin, most prpls
 # GPLv2 - novell prpls
@@ -174,6 +174,9 @@ Patch104:       pidgin-2.10.11-IRC-Skip-EXTERNAL-SASL-auth-mechanism.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1433761
 Patch105:       pidgin-2.10.11-Rework-tray-icon-blinking.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1745267
+Patch106:       pidgin-2.10.11-ssl-nss-Use-default-NSS-ciphersuites.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-root
 Summary:        A Gtk+ based multiprotocol instant messaging client
@@ -476,6 +479,7 @@ echo "FEDORA=%{fedora} RHEL=%{rhel}"
 %patch103 -p1 -b .Wsign-compare
 %patch104 -p1 -b .IRC-skip-EXTERNAL
 %patch105 -p1 -b .rework-tray-icon-blinking
+%patch106 -p1 -b .use-default-NSS-ciphersuites
 
 # Our preferences
 cp %{SOURCE1} prefs.xml
@@ -771,6 +775,10 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Thu May 28 2020 Debarshi Ray <rishi@fedoraproject.org> - 2.10.11-9
+- Make TLS 1.3 work
+  Resolves: #1745267
+
 * Tue Oct 09 2018 Debarshi Ray <rishi@fedoraproject.org> - 2.10.11-8
 - Rework tray icon blinking
 - Unbreak connections to Freenode
